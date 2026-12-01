@@ -11,6 +11,14 @@ function day1part1(puzzleInput) {
     return(puzzleResult);
 }
 
+function day1part2(puzzleInput) {
+    const inputList = puzzleInput.split(" ").sort();
+    const filteredAndSorted = sortByFreq(inputList).filter((item, index) => inputList.indexOf(item) === index);
+    const puzzleResult = parseInt(filteredAndSorted.at(0)) * parseInt(filteredAndSorted.at(1)) * parseInt(filteredAndSorted.at(2));
+
+    return(puzzleResult);
+}
+
 function sortByFreq(arr) {
     const freqMap = new Map();
     arr.forEach(num => {
@@ -30,7 +38,8 @@ function sortByFreq(arr) {
 
 function Day1() {
     const [puzzleInput, setPuzzleInput] = useState('');
-    const [puzzleResult, setPuzzleResult] = useState('');
+    const [puzzleResult1, setPuzzleResult1] = useState('');
+    const [puzzleResult2, setPuzzleResult2] = useState('');
     
     return (
         <>
@@ -45,8 +54,9 @@ function Day1() {
                     onChange={(e) => setPuzzleInput(`${e.target.value}`)}
                     />
                 </Label>
-                <Button onClick={ () => setPuzzleResult(day1part1(puzzleInput))}>Go!</Button>
-                <Label>{puzzleResult}</Label>
+                <Button onClick={() => {setPuzzleResult1(day1part1(puzzleInput)); setPuzzleResult2(day1part2(puzzleInput));}}>Go!</Button>
+                <Label>Part 1: {puzzleResult1}</Label>
+                <Label>Part 2: {puzzleResult2}</Label>
             </Container>
         </>
     )
