@@ -7,7 +7,6 @@ import { Button } from 'reactstrap';
 function HomePage() {
     return (
         <div className="App">
-            <NavbarComponent />
             <Container>
               <h1>Welcome to Advent of Code</h1>
               <p>Happy coding!</p>

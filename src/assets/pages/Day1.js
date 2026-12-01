@@ -43,7 +43,6 @@ function Day1() {
     
     return (
         <>
-            <NavbarComponent />
             <Container>
                 <Label>
                     Your Input:
