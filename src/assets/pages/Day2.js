@@ -74,6 +74,7 @@ function Day2(){
     return(
         <>
             <Container>
+                <h1 className="day-title">Day 2</h1>
                 <Label>
                 Your Input:
                     <Input

@@ -11,7 +11,7 @@
   min-height: 64px;
   padding: 0 24px;
   border-bottom: 1px solid var(--aoc-border);
-  background: rgba(15, 15, 35, 0.88);
+  background: var(--aoc-nav-background);
   backdrop-filter: blur(16px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
   font-family: "Lucida Console", "Courier New", monospace;
@@ -29,17 +29,37 @@
 }
 
 #root > nav a:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.055);
+  color: var(--aoc-white);
+  background: var(--aoc-hover-background);
   transform: translateY(-1px);
 }
 
 #root > nav a:focus-visible,
+#root > nav .theme-toggle:focus-visible,
 .btn:focus-visible,
 .form-control:focus-visible {
   outline: 2px solid var(--aoc-green);
   outline-offset: 3px;
   box-shadow: none;
+}
+
+#root > nav .theme-toggle {
+  min-height: 38px;
+  margin-left: auto;
+  padding: 7px 12px;
+  border: 1px solid var(--aoc-green);
+  border-radius: 8px;
+  color: var(--aoc-green);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  transition: color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+#root > nav .theme-toggle:hover {
+  color: var(--aoc-button-text);
+  background: var(--aoc-green);
+  transform: translateY(-1px);
 }
 
 .App {
@@ -74,6 +94,10 @@
   text-shadow: 0 0 24px rgba(103, 232, 165, 0.16);
 }
 
+.day-title {
+  text-align: center;
+}
+
 .App p {
   margin: 0;
   color: var(--aoc-muted);
@@ -103,26 +127,26 @@
   max-height: 280px;
   border: 1px solid var(--aoc-border);
   border-radius: 10px;
-  color: #f2f6ff;
-  background: rgba(0, 0, 0, 0.24);
+  color: var(--aoc-control-text);
+  background: var(--aoc-control-background);
   resize: none;
   overflow-y: auto;
   transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
 }
 
 .form-control::placeholder {
-  color: #66667a;
+  color: var(--aoc-placeholder);
 }
 
 .form-control:hover {
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: var(--aoc-border);
 }
 
 .form-control:focus {
   border-color: var(--aoc-green);
-  background: rgba(0, 0, 0, 0.32);
+  background: var(--aoc-control-focus-background);
   box-shadow: 0 0 0 3px rgba(0, 204, 0, 0.10);
-  color: #ffffff;
+  color: var(--aoc-control-text);
 }
 
 .btn {
@@ -131,7 +155,7 @@
   padding: 10px 22px;
   border: 1px solid var(--aoc-green);
   border-radius: 9px;
-  color: #071910;
+  color: var(--aoc-button-text);
   background: var(--aoc-green);
   box-shadow: 0 8px 20px rgba(103, 232, 165, 0.12);
   font-family: "Lucida Console", "Courier New", monospace;
@@ -144,9 +168,9 @@
 .btn:hover,
 .btn:active,
 .btn:focus {
-  border-color: #a4f3c5;
-  color: #071910;
-  background: #85efb4;
+  border-color: var(--aoc-button-hover-border);
+  color: var(--aoc-button-text);
+  background: var(--aoc-button-hover-background);
   filter: brightness(1.04);
   transform: translateY(-2px);
   box-shadow: 0 12px 24px rgba(103, 232, 165, 0.20);
