@@ -4,7 +4,7 @@ import '../../App.css';
 import React, { useState } from 'react';
 
 function day1part1(puzzleInput) {
-    const inputList = puzzleInput.split(" ").sort();
+    const inputList = puzzleInput.split("\n").sort();
     const filteredAndSorted = sortByFreq(inputList).filter((item, index) => inputList.indexOf(item) === index);
     const puzzleResult = parseInt(filteredAndSorted.at(-1)) * parseInt(filteredAndSorted.at(-2)) * parseInt(filteredAndSorted.at(-3));
 
@@ -12,7 +12,7 @@ function day1part1(puzzleInput) {
 }
 
 function day1part2(puzzleInput) {
-    const inputList = puzzleInput.split(" ").sort();
+    const inputList = puzzleInput.split("\n").sort();
     const filteredAndSorted = sortByFreq(inputList).filter((item, index) => inputList.indexOf(item) === index);
     const puzzleResult = parseInt(filteredAndSorted.at(0)) * parseInt(filteredAndSorted.at(1)) * parseInt(filteredAndSorted.at(2));
 
