@@ -1,13 +1,55 @@
+:root {
+  --aoc-background: #090b16;
+  --aoc-panel: rgba(17, 24, 42, 0.96);
+  --aoc-border: rgba(168, 190, 226, 0.14);
+  --aoc-gold: #ffd76a;
+  --aoc-green: #67e8a5;
+  --aoc-blue: #61a5ff;
+  --aoc-text: #d9e2f1;
+  --aoc-muted: #91a2bd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--aoc-background);
+}
+
 body {
+  min-width: 320px;
+  min-height: 100vh;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  color: var(--aoc-text);
+  background:
+    radial-gradient(circle at 82% 12%, rgba(103, 232, 165, 0.08), transparent 28rem),
+    radial-gradient(circle at 12% 85%, rgba(97, 165, 255, 0.055), transparent 24rem),
+    var(--aoc-background);
+  font-family: "Lucida Console", "Courier New", monospace;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  opacity: 0.18;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: "Courier New", Menlo, Monaco, Consolas, monospace;
+}
+
+button,
+input {
+  font: inherit;
 }

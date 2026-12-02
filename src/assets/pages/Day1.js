@@ -47,10 +47,15 @@ function Day1() {
                 <Label>
                     Your Input:
                     <Input
-                    type="text"
+                    type="textarea"
                     name="inputLabel"
                     placeholder="Your input!"
-                    onChange={(e) => setPuzzleInput(`${e.target.value}`)}
+                    rows={3}
+                    onChange={(e) => {
+                        e.target.style.height = 'auto';
+                        e.target.style.height = `${e.target.scrollHeight}px`;
+                        setPuzzleInput(`${e.target.value}`);
+                    }}
                     />
                 </Label>
                 <Button onClick={() => {setPuzzleResult1(day1part1(puzzleInput)); setPuzzleResult2(day1part2(puzzleInput));}}>Go!</Button>
