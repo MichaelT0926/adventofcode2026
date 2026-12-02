@@ -1,18 +1,15 @@
-import NavbarComponent from '../components/Navbar';
 import { Container, Label, Input, Button } from 'reactstrap';
 import '../../App.css';
-import React, { useState } from 'react';
+import { useState } from 'react';
 
-function day1part1(puzzleInput) {
-    const inputList = puzzleInput.split("\n").sort();
+function day1part1(inputList) {
     const filteredAndSorted = sortByFreq(inputList).filter((item, index) => inputList.indexOf(item) === index);
     const puzzleResult = parseInt(filteredAndSorted.at(-1)) * parseInt(filteredAndSorted.at(-2)) * parseInt(filteredAndSorted.at(-3));
 
     return(puzzleResult);
 }
 
-function day1part2(puzzleInput) {
-    const inputList = puzzleInput.split("\n").sort();
+function day1part2(inputList) {
     const filteredAndSorted = sortByFreq(inputList).filter((item, index) => inputList.indexOf(item) === index);
     const puzzleResult = parseInt(filteredAndSorted.at(0)) * parseInt(filteredAndSorted.at(1)) * parseInt(filteredAndSorted.at(2));
 
@@ -34,6 +31,16 @@ function sortByFreq(arr) {
             return a-b;
         }
     });
+}
+
+function removeNull(val) {
+    if (val.match(/^\d/)){
+        return val;
+    }
+}
+
+function listify(puzzleInput){
+    return puzzleInput.split("\n").filter(removeNull).sort();
 }
 
 function Day1() {
@@ -58,7 +65,7 @@ function Day1() {
                     }}
                     />
                 </Label>
-                <Button onClick={() => {setPuzzleResult1(day1part1(puzzleInput)); setPuzzleResult2(day1part2(puzzleInput));}}>Go!</Button>
+                <Button onClick={() => {setPuzzleResult1(day1part1(listify(puzzleInput))); setPuzzleResult2(day1part2(listify(puzzleInput)));}}>Go!</Button>
                 <Label>Part 1: {puzzleResult1}</Label>
                 <Label>Part 2: {puzzleResult2}</Label>
             </Container>
