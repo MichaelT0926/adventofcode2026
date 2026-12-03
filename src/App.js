@@ -4,6 +4,7 @@ import Day1 from './assets/pages/Day1';
 import Day2 from './assets/pages/Day2';
 import {BrowserRouter, Routes, Link, Route} from 'react-router-dom';
 import { useEffect, useState } from 'react';
+import Day3 from './assets/pages/Day3';
 
 function App() {
   const [theme, setTheme] = useState('dark');
@@ -18,6 +19,7 @@ function App() {
         <Link to="/">Home</Link> | {" "}
         <Link to="/day1">Day 1</Link> |{" "}
         <Link to="/day2">Day 2</Link> | {" "}
+        <Link to="/day3">Day 3</Link> | {" "}
         <button
           className="theme-toggle"
           type="button"
@@ -32,6 +34,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/day1" element={<Day1 />} />
         <Route path='/day2' element={<Day2 />} />
+        <Route path='/day3' element={<Day3 />} />
       </Routes>
     </BrowserRouter>
   );
